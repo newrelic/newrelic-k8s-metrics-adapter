@@ -3,7 +3,7 @@ module github.com/newrelic/newrelic-k8s-metrics-adapter
 go 1.27.4
 
 require (
-	github.com/elazarl/goproxy v1.9.4
+	github.com/elazarl/goproxy v1.9.5
 	github.com/google/go-cmp v0.7.0
 	github.com/newrelic/newrelic-client-go/v2 v2.99.0
 	github.com/spf13/pflag v1.1.0
