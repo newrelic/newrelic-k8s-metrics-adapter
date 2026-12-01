@@ -59,7 +59,7 @@ jobs:
 
       - uses: azure/setup-helm@v5
         with:
-          version: v4.3.2 #Do NOT update to v4 until https://github.com/helm-unittest/helm-unittest/issues/777 is resolved
+          version: v4.3.2
 
       - uses: actions/setup-python@v7
         with:
@@ -84,7 +84,7 @@ jobs:
       - name: Run helm unit tests
         if: steps.list-changed.outputs.changed == 'true'
         run: |
-          helm plugin install https://github.com/helm-unittest/helm-unittest
+          helm plugin install https://github.com/helm-unittest/helm-unittest --verify=false
 
           for chart in $(ct --config .github/ct.yaml list-changed); do
             if [ -d "$chart/tests/" ]; then
