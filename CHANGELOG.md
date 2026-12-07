@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v0.23.4 - 2026-12-07
+
+### ⛓️ Dependencies
+- Updated go module directive to v1.27.4
+- Updated go digest updates
+- Updated github.com/elazarl/goproxy to v1.9.5 - [Changelog 🔗](https://github.com/elazarl/goproxy/releases/tag/v1.9.5)
+- Updated alpine
+
 ## v0.23.3 - 2026-11-30
 
 ### ⛓️ Dependencies
