@@ -29,16 +29,29 @@ spec:
             - --namespace={{ .Release.Namespace }}
             - --secret-name={{ include "newrelic-k8s-metrics-adapter.name.apiservice" . }}
             - --apiservice-name=v1beta1.external.metrics.k8s.io
-            {{- with .Values.apiServicePatchJob.volumeMounts }}
+          {{- if or (include "newrelic-k8s-metrics-adapter.projectedToken.enabled" .) .Values.apiServicePatchJob.volumeMounts }}
           volumeMounts:
-          {{- toYaml . | nindent 10 }}
+            {{- if include "newrelic-k8s-metrics-adapter.projectedToken.enabled" . }}
+            {{- include "newrelic-k8s-metrics-adapter.projectedToken.volumeMount" . | nindent 12 }}
+            {{- end }}
+            {{- with .Values.apiServicePatchJob.volumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
-      {{- with .Values.apiServicePatchJob.volumes }}
+      {{- if or (include "newrelic-k8s-metrics-adapter.projectedToken.enabled" .) .Values.apiServicePatchJob.volumes }}
       volumes:
-      {{- toYaml . | nindent 6 }}
+        {{- if include "newrelic-k8s-metrics-adapter.projectedToken.enabled" . }}
+        {{- include "newrelic-k8s-metrics-adapter.projectedToken.volume" . | nindent 8 }}
+        {{- end }}
+        {{- with .Values.apiServicePatchJob.volumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
       {{- end }}
       restartPolicy: OnFailure
       serviceAccountName: {{ include "newrelic-k8s-metrics-adapter.name.apiservice.serviceAccount" . }}
+      {{- with include "newrelic-k8s-metrics-adapter.automountServiceAccountToken" . }}
+      {{ . }}
+      {{- end }}
       securityContext:
         runAsGroup: 2000
         runAsNonRoot: true
