@@ -55,11 +55,11 @@ jobs:
 
       - uses: azure/setup-kubectl@v5
         with:
-          version: v1.37.3
+          version: v1.37.4
 
       - uses: azure/setup-helm@v5
         with:
-          version: v4.3.2
+          version: v4.3.3
 
       - uses: actions/setup-python@v7
         with:
