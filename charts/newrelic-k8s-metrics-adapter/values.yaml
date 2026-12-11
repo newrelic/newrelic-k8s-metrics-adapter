@@ -166,3 +166,22 @@ certManager:
 rbac:
   # rbac.pspEnabled -- Whether the chart should create Pod Security Policy objects.
   pspEnabled: false
+
+# -- (bool) Sets `automountServiceAccountToken` on the ServiceAccounts and on the pods created by the chart
+# (the adapter Deployment and the APIService certificate jobs).
+# When `false` the kubelet does not mount a ServiceAccount token, so the adapter and the jobs cannot reach the
+# Kubernetes API unless `projectedServiceAccountToken` is enabled.
+# @default -- Not set, the Kubernetes default (`true`) applies.
+automountServiceAccountToken:
+
+# -- Mounts a projected ServiceAccount token (plus the cluster CA and the namespace) only in the containers that talk to
+# the Kubernetes API (the adapter and the APIService certificate jobs), at the path where client-go expects it.
+# Requires `automountServiceAccountToken: false`.
+# @default -- See `values.yaml`
+projectedServiceAccountToken:
+  # -- (bool) Whether to add the projected token volume.
+  enabled: false
+  # -- Lifetime of the token in seconds. The kubelet renews it before it expires. Must be at least 600.
+  expirationSeconds: 3600
+  # -- Audience of the token. Empty means the API server audience.
+  audience: ""

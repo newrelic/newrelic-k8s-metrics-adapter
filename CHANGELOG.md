@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### enhancement
+- Add `automountServiceAccountToken` and `projectedServiceAccountToken` chart values so the adapter and the APIService certificate jobs can run with `automountServiceAccountToken: false`. When enabled, a short-lived projected token, the cluster CA and the namespace are mounted only in the adapter and job containers. [593](https://github.com/newrelic/newrelic-k8s-metrics-adapter/pull/593)
+
 ## v0.23.4 - 2026-12-07
 
 ### ⛓️ Dependencies

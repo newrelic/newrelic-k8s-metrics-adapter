@@ -25,6 +25,7 @@ A Helm chart to deploy the New Relic Kubernetes Metrics Adapter.
 | apiServicePatchJob.image | object | See `values.yaml`. | Registry, repository, tag, and pull policy for the job container image. |
 | apiServicePatchJob.volumeMounts | list | `[]` | Additional Volume mounts for Cert Job, you might want to mount tmp if Pod Security Policies. |
 | apiServicePatchJob.volumes | list | `[]` | Additional Volumes for Cert Job. |
+| automountServiceAccountToken | bool | Not set, the Kubernetes default (`true`) applies. | Sets `automountServiceAccountToken` on the ServiceAccounts and on the pods created by the chart (the adapter Deployment and the APIService certificate jobs). When `false` the kubelet does not mount a ServiceAccount token, so the adapter and the jobs cannot reach the Kubernetes API unless `projectedServiceAccountToken` is enabled. |
 | certManager.enabled | bool | `false` | Use cert manager for APIService certs, rather than the built-in patch job. |
 | config.accountID | string | `nil` | New Relic [Account ID](https://docs.newrelic.com/docs/accounts/accounts-billing/account-structure/account-id/) where the configured metrics are sourced from. (**Required**) |
 | config.cacheTTLSeconds | int | `30` | Period of time in seconds in which a cached value of a metric is consider valid. |
@@ -45,6 +46,10 @@ A Helm chart to deploy the New Relic Kubernetes Metrics Adapter.
 | personalAPIKey | string | `nil` | New Relic [Personal API Key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#user-api-key) (stored in a secret). Used to connect to NerdGraph in order to fetch the configured metrics. (**Required when `customSecretName` is not set**) |
 | podAnnotations | string | `nil` | Additional annotations to apply to the pod(s). |
 | podSecurityContext | string | `nil` | Configure podSecurityContext |
+| projectedServiceAccountToken | object | See `values.yaml` | Mounts a projected ServiceAccount token (plus the cluster CA and the namespace) only in the containers that talk to the Kubernetes API (the adapter and the APIService certificate jobs), at the path where client-go expects it. Requires `automountServiceAccountToken: false`. |
+| projectedServiceAccountToken.audience | string | `""` | Audience of the token. Empty means the API server audience. |
+| projectedServiceAccountToken.enabled | bool | `false` | Whether to add the projected token volume. |
+| projectedServiceAccountToken.expirationSeconds | int | `3600` | Lifetime of the token in seconds. The kubelet renews it before it expires. Must be at least 600. |
 | proxy | string | `nil` | Configure proxy for the metrics-adapter. |
 | rbac.pspEnabled | bool | `false` | Whether the chart should create Pod Security Policy objects. |
 | replicas | int | `1` | Number of replicas in the deployment. |
