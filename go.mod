@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/elazarl/goproxy v1.9.5
 	github.com/google/go-cmp v0.7.0
-	github.com/newrelic/newrelic-client-go/v2 v2.99.0
+	github.com/newrelic/newrelic-client-go/v2 v2.101.0
 	github.com/spf13/pflag v1.1.0
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
