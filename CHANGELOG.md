@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
-### security
+## v0.24.0 - 2026-12-14
+
+### 🛡️ Security notices
 - Pin k8s.io dependencies to v0.37.4 to fix client-go CVE-2026-124275 and CVE-2026-126533 @TmNguyen12 [#596](https://github.com/newrelic/newrelic-k8s-metrics-adapter/pull/596)
+
+### ⛓️ Dependencies
+- Updated go module directive to v1.27.5
+- Updated github.com/newrelic/newrelic-client-go/v2 to v2.101.0 - [Changelog 🔗](https://github.com/newrelic/newrelic-client-go/releases/tag/v2.101.0)
 
 ## v0.23.4 - 2026-12-07
 
