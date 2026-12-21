@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v0.24.1 - 2026-12-21
+
+### ⛓️ Dependencies
+- Updated sigs.k8s.io/controller-runtime to v0.25.3
+- Updated github.com/newrelic/newrelic-client-go/v2 to v2.102.2 - [Changelog 🔗](https://github.com/newrelic/newrelic-client-go/releases/tag/v2.102.2)
+- Updated alpine to v3.25.1
+
 ## v0.24.0 - 2026-12-14
 
 ### 🛡️ Security notices
