@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## v0.24.2 - 2026-12-28
+
+### ⛓️ Dependencies
+- Updated github.com/newrelic/newrelic-client-go/v2 to v2.105.0 - [Changelog 🔗](https://github.com/newrelic/newrelic-client-go/releases/tag/v2.105.0)
+
 ## v0.24.1 - 2026-12-21
 
 ### ⛓️ Dependencies
